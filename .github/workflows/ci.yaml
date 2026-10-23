@@ -1,7 +1,7 @@
 name: Build and upload wheels
 on: [push, pull_request]
 env:
-  CIBW_BUILD: 'cp310-* cp311-* cp312-* cp313-* cp314-* cp314t-* cp315-* cp315t-*'
+  CIBW_BUILD: 'cp311-* cp312-* cp313-* cp314-* cp314t-* cp315-* cp315t-*'
   CIBW_SKIP: '*-musllinux_* *_i686 *_armv7l'
 concurrency:
   # Group runs by PR, but keep runs on the default branch separate
@@ -78,7 +78,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v7.1.0
         with:
-          python-version: '3.14'
+          python-version: '3.15'
           cache: pip
       - uses: actions/download-artifact@v8
         with:
@@ -111,7 +111,7 @@ jobs:
           path: wheelhouse/
       - uses: actions/setup-python@v7.1.0
         with:
-          python-version: '3.14'
+          python-version: '3.15'
           # No cache since we are not checking out the repo
       - name: Setup deploy environment
         run: python3 -m pip install s3pypi
