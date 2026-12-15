@@ -2,8 +2,11 @@
 # the files of a release from different indexes, so with only cp315 wheels here
 # `uv lock` downgrades h5py for the other Python versions.
 
-# On Linux, HDF5 comes with the h5py manylinux images set in h5py's pyproject.toml.
-# On macOS, build it the way h5py's CI does, with the HDF5 version in those images.
+# On Linux, HDF5 comes with the h5py manylinux images set in h5py's pyproject.toml,
+# which now ship HDF5 2.2.0 rather than the 2.0.0 in h5py 3.16.0's wheels on PyPI.
+# Use 2.2.0 on macOS too: 2.0.0 is affected by several CVEs fixed in 2.1.0 and 2.2.0,
+# see https://github.com/h5py/h5py/pull/2947 . The HDF5 build script is pinned at a
+# commit of that PR, since the one in the 3.16.0 tag can't download HDF5 2.2.0.
 # HDF5_DIR is read by the HDF5 build script, by h5py's build and by its
 # repair-wheel-command, which bundles HDF5 into the wheel.
 if [ "$(uname)" = Darwin ]; then
