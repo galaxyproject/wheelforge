@@ -1,4 +1,7 @@
-export CIBW_BUILD='cp315-* cp315t-*'
+# Don't restrict CIBW_BUILD to the Python versions missing on PyPI: uv doesn't combine
+# the files of a release from different indexes, so with only cp315 wheels here
+# `uv lock` downgrades h5py for the other Python versions.
+
 # On Linux, HDF5 comes with the h5py manylinux images set in h5py's pyproject.toml.
 # On macOS, build it the way h5py's CI does, with the HDF5 version in those images.
 # HDF5_DIR is read by the HDF5 build script, by h5py's build and by its
